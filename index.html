@@ -86,6 +86,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .steps li{counter-increment:s}
 .steps h3::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.95rem;margin-right:10px}
 .about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.about-photo{width:100%;max-width:200px;aspect-ratio:1;object-fit:cover;object-position:center 35%;border-radius:20px;border:1px solid var(--line);display:block;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .mono{aspect-ratio:1;border-radius:20px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font:700 3.2rem "Space Grotesk",sans-serif;color:var(--accent)}
 .about p{color:var(--muted);margin-top:14px;max-width:62ch}
 .about ul{margin:16px 0 0 18px;color:var(--text)}
@@ -200,7 +201,7 @@ h1 em::after{content:"_";animation:blink 1s steps(1) infinite}
 </div></section>
 
 <section id="about" style="padding-top:0"><div class="wrap about reveal">
-<div class="mono" role="img" aria-label="Initials ASR">ASR</div>
+<img class="about-photo" src="assets/alexis-sosa-ramos.webp" alt="Alexis Sosa Ramos" width="320" height="320" loading="lazy">
 <div>
 <h2>Alexis Sosa Ramos</h2>
 <p data-es="Soy administrador de servidores y técnico de reparación de computadoras con más de 10 años de experiencia práctica en soporte de TI, redes e infraestructura en Puerto Rico.">I'm a server administrator and computer repair technician with 10+ years of hands-on IT support, networking and infrastructure experience across Puerto Rico.</p>
