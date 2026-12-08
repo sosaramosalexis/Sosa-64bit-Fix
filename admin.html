@@ -38,6 +38,15 @@ button.g{background:none;color:var(--tx);border:1px solid var(--line)}
 <p><button id="go">Connect</button></p><p id="msg"></p>
 </section>
 <section id="ed" hidden>
+<div class="item" id="photoTool">
+ <b>Profile photo</b>
+ <p><small>Upload the original image file. No resizing or compression is applied.</small></p>
+ <label for="photoFile">Choose a new profile picture</label>
+ <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+ <img id="photoPreview" alt="Selected profile photo preview" hidden style="display:none;max-width:220px;max-height:220px;object-fit:contain;margin:12px 0;border:1px solid var(--line);border-radius:10px">
+ <p><button id="photoUpload" type="button" disabled>Upload and publish photo</button></p>
+ <p id="photoMsg"></p>
+</div>
 <div class="bar"><input id="q" placeholder="Search text..."><input id="cm" value="Update site content"><button id="save">Save to site</button><button class="g" id="out">Disconnect</button></div>
 <p id="st"></p><div id="list"></div>
 </section>
@@ -91,6 +100,41 @@ async function save(){
   say('st','Saved. The live site updates in about 1-2 minutes.','ok');
  }catch(e){say('st','Network error: '+e.message,'err')}
 }
+var photoFile=$('photoFile'),photoPreview=$('photoPreview'),photoUpload=$('photoUpload'),photoMsg=$('photoMsg');
+photoFile.onchange=function(){
+ var f=this.files&&this.files[0];photoUpload.disabled=!f;
+ if(!f){photoPreview.hidden=true;photoPreview.style.display='none';return}
+ if(!/^image\\/(jpeg|png|webp)$/.test(f.type)||f.size>10*1024*1024){
+  say('photoMsg','Choose a JPG, PNG, or WebP image up to 10 MB.','err');this.value='';photoUpload.disabled=true;photoPreview.hidden=true;photoPreview.style.display='none';return
+ }
+ photoPreview.src=URL.createObjectURL(f);photoPreview.hidden=false;photoPreview.style.display='block';say('photoMsg',f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB');
+};
+function fileBase64(file){return new Promise(function(resolve,reject){
+ var reader=new FileReader();reader.onload=function(){resolve(String(reader.result).split(',')[1])};reader.onerror=function(){reject(reader.error||new Error('Could not read file'))};reader.readAsDataURL(file);
+})}
+async function uploadPhoto(){
+ var file=photoFile.files&&photoFile.files[0];if(!file)return;
+ var ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
+ var path='assets/profile-photo.'+ext;
+ photoUpload.disabled=true;say('photoMsg','Uploading original image to GitHub...');
+ try{
+  var b64=await fileBase64(file),url='https://api.github.com/repos/'+repo+'/contents/'+path;
+  var old=await fetch(url,{headers:H(),cache:'no-store'}),payload={message:'Upload new profile photo',content:b64};
+  if(old.ok){var oldJson=await old.json();payload.sha=oldJson.sha}
+  else if(old.status!==404){throw new Error('Could not check existing image ('+old.status+')')}
+  var put=await fetch(url,{method:'PUT',headers:Object.assign(H(),{'Content-Type':'application/json'}),body:JSON.stringify(payload)});
+  var pj=await put.json();if(!put.ok)throw new Error(pj.message||('Image upload failed ('+put.status+')'));
+  var img=doc.querySelector('.about-photo');if(!img)throw new Error('Could not find the profile photo element in index.html');
+  img.setAttribute('src',path);
+  var page='<!DOCTYPE html>\\n'+doc.documentElement.outerHTML;
+  var pagePut=await fetch('https://api.github.com/repos/'+repo+'/contents/index.html',{method:'PUT',headers:Object.assign(H(),{'Content-Type':'application/json'}),body:JSON.stringify({message:'Publish updated profile photo',content:enc(page),sha:sha})});
+  var pageJson=await pagePut.json();if(!pagePut.ok)throw new Error('Image uploaded, but publishing the page failed: '+(pageJson.message||pagePut.status));
+  sha=pageJson.content.sha;
+  say('photoMsg','Photo uploaded and published. GitHub Pages may take 1–2 minutes to refresh.','ok');
+  photoFile.value='';photoUpload.disabled=true;
+ }catch(e){say('photoMsg',e.message,'err');photoUpload.disabled=false}
+}
+photoUpload.onclick=uploadPhoto;
 $('go').onclick=load;$('save').onclick=save;
 $('out').onclick=function(){try{sessionStorage.removeItem('t');localStorage.removeItem('t')}catch(e){}location.reload()};
 $('tok').addEventListener('keydown',function(e){if(e.key==='Enter')load()});
