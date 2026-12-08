@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36039525/README.md)
 # Alexis Sosa Ramos | IT Support & Server Administration
 
 Website for my IT services business in San Lorenzo and eastern Puerto Rico.
