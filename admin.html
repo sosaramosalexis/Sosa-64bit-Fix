@@ -33,7 +33,7 @@ button.g{background:none;color:var(--tx);border:1px solid var(--line)}
 <section id="login">
 <p style="color:var(--mu)">Paste a GitHub fine-grained token with <b>Contents: Read and write</b> on this one repository. It stays in your browser and is sent only to api.github.com.</p>
 <label for="tok">Token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
-<label for="repo">Repository</label><input id="repo" value="sosaramosalexis/Sosa-64bit-Fix">
+<p style="color:var(--mu)">Repository: <b>sosaramosalexis/Sosa-64bit-Fix</b> (fixed)</p>
 <label class="chk"><input id="rem" type="checkbox"> Remember token on this device</label>
 <p><button id="go">Connect</button></p><p id="msg"></p>
 </section>
@@ -52,14 +52,14 @@ button.g{background:none;color:var(--tx);border:1px solid var(--line)}
 </section>
 </main>
 <script>
-var $=function(i){return document.getElementById(i)},doc,sha,els=[],orig=[],repo,tok;
+var $=function(i){return document.getElementById(i)},doc,sha,els=[],orig=[],repo='sosaramosalexis/Sosa-64bit-Fix',tok;
 function saved(){try{return sessionStorage.getItem('t')||localStorage.getItem('t')||''}catch(e){return ''}}
 function H(){return{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}}
 function dec(b){var s=atob(b.replace(/\n/g,'')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder().decode(u)}
 function enc(t){var u=new TextEncoder().encode(t),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function say(id,t,c){var e=$(id);e.textContent=t;e.className=c||''}
 async function load(){
- repo=$('repo').value.trim();tok=$('tok').value.trim()||saved();
+ tok=$('tok').value.trim()||saved();
  if(!tok){say('msg','Paste your token first.','err');return}
  say('msg','Connecting...');
  try{
@@ -104,7 +104,7 @@ var photoFile=$('photoFile'),photoPreview=$('photoPreview'),photoUpload=$('photo
 photoFile.onchange=function(){
  var f=this.files&&this.files[0];photoUpload.disabled=!f;
  if(!f){photoPreview.hidden=true;photoPreview.style.display='none';return}
- if(!/^image\\/(jpeg|png|webp)$/.test(f.type)||f.size>10*1024*1024){
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>10*1024*1024){
   say('photoMsg','Choose a JPG, PNG, or WebP image up to 10 MB.','err');this.value='';photoUpload.disabled=true;photoPreview.hidden=true;photoPreview.style.display='none';return
  }
  photoPreview.src=URL.createObjectURL(f);photoPreview.hidden=false;photoPreview.style.display='block';say('photoMsg',f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB');
