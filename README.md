@@ -1,7 +1,7 @@
 # Sosa 64bit Fix | IT Support & Server Administration
 
 Website for Sosa 64bit Fix, the IT services business of Alexis Sosa Ramos, in San Lorenzo and eastern Puerto Rico.
-Live site: **https://sosaramosalexis.github.io/**
+Live site: **https://sosaramosalexis.github.io/Sosa-64bit-Fix/**
 
 ## What I offer
 
@@ -18,7 +18,7 @@ Payments: ATH Móvil, PayPal, bank transfer or cash.
 ## Contact
 
 - Email: sosaramosalexis@gmail.com
-- Website: https://sosaramosalexis.github.io/
+- Website: https://sosaramosalexis.github.io/Sosa-64bit-Fix/
 - LinkedIn: https://www.linkedin.com/in/alexis-sosa-ramos-275589266/
 
 ## License
