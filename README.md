@@ -15,6 +15,15 @@ On-site in eastern Puerto Rico, or remote anywhere. Flat rates agreed before any
 
 Payments: ATH Móvil, PayPal, bank transfer or cash.
 
+
+## Featured project: Channels TV
+
+Channels TV is a self-hosted digital signage and channel server developed with a Rust application core. It can be installed on Windows as a background Windows service or on Ubuntu as a systemd service, then managed through a browser across the local network.
+
+- Product website: https://sosaramosalexis.github.io/Channels-TV/
+- Website repository: https://github.com/sosaramosalexis/Channels-TV
+
+
 ## Contact
 
 - Email: sosaramosalexis@gmail.com
