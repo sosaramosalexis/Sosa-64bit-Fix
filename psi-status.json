@@ -1,0 +1,11 @@
+{
+  "project": "PowerShell Interpreter (PSI)",
+  "branch": "phase-1-foundation",
+  "checkpoint": 36,
+  "checkpointTitle": "Executioner protocol adversarial input invariants",
+  "state": "In progress",
+  "summary": "Hardening protocol parsing against adversarial JSON representations. Recent CI exposed an invalid-field exception escaping as ArgumentNullException; the boundary now normalizes constructor argument failures to JsonException.",
+  "currentTask": "Validate the protocol-boundary fix on Ubuntu and Windows, then inspect each job before continuing.",
+  "lastCommit": "c2909a1371cb044c1cfa3ad15867cfb31774dfc9",
+  "safety": "Fake transport only. No network transport, authentication, tenant connector, or live PowerShell execution."
+}
