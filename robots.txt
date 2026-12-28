@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Sitemap: https://sosaramosalexis.github.io/Sosa-64bit-Fix/sitemap.xml
