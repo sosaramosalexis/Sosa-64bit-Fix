@@ -131,6 +131,15 @@ h1 em::after{content:"_";animation:blink 1s steps(1) infinite}
 .tbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}.tbar span{margin-left:8px}
 .hcard .note{font-size:.76rem}
 @media(max-width:480px){.tbar span{display:none}}
+
+.share-site{padding:68px 0;border-top:1px solid var(--line);background:linear-gradient(135deg,rgba(127,240,192,.06),transparent 65%)}
+.share-inner{display:grid;grid-template-columns:1fr 220px;gap:36px;align-items:center}
+.share-copy h2{margin:12px 0;color:var(--text)}
+.share-copy p{max-width:620px;color:var(--muted);margin:12px 0 20px}
+.share-address{font:500 .78rem var(--mono);overflow-wrap:anywhere}
+.share-qr-image{display:block;justify-self:center;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px;line-height:0;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.share-qr-image img{display:block;width:190px;height:190px;object-fit:contain}
+@media(max-width:620px){.share-site{padding:54px 0}.share-inner{grid-template-columns:1fr;gap:24px}.share-qr-image{justify-self:start}.share-qr-image img{width:176px;height:176px}}
 </style>
 </head>
 <body>
@@ -304,6 +313,20 @@ h1 em::after{content:"_";animation:blink 1s steps(1) infinite}
 </div>
 </div></section>
 </main>
+<section id="share" class="share-site">
+<div class="wrap share-inner">
+<div class="share-copy">
+<span class="badge">SHARE THIS WEBSITE</span>
+<h2>Easy to share. Easy to find.</h2>
+<p>Show this QR code to someone and they can scan it with their phone camera to open the Sosa 64bit Fix website directly. No phone number or typing required.</p>
+<a class="btn ghost" href="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;format=png&amp;margin=10&amp;data=https%3A%2F%2Fsosaramosalexis.github.io%2FSosa-64bit-Fix%2F" target="_blank" rel="noopener noreferrer">Open QR image to save or print</a>
+<p class="share-address">https://sosaramosalexis.github.io/Sosa-64bit-Fix/</p>
+</div>
+<a class="share-qr-image" href="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;format=png&amp;margin=10&amp;data=https%3A%2F%2Fsosaramosalexis.github.io%2FSosa-64bit-Fix%2F" target="_blank" rel="noopener noreferrer" aria-label="Open the Sosa 64bit Fix QR code image">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;format=png&amp;margin=10&amp;data=https%3A%2F%2Fsosaramosalexis.github.io%2FSosa-64bit-Fix%2F" alt="QR code that opens the Sosa 64bit Fix website" width="200" height="200" loading="lazy">
+</a>
+</div>
+</section>
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Sosa 64bit Fix · <span data-es="Reparación de computadoras y administración de servidores">Computer repair &amp; server administration</span></span><span><span data-es="Atendiendo San Lorenzo y el este de Puerto Rico">Serving San Lorenzo &amp; eastern Puerto Rico</span> · <a href="https://www.linkedin.com/in/alexis-sosa-ramos-275589266/" rel="noopener">LinkedIn</a></span></div></footer>
 <script>
 document.documentElement.classList.add('js');
